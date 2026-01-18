@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ashley ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #1b1f3b, #0b0e1a);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  padding: 35px 30px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255, 90, 130, 0.25);
+}
+
+h1 {
+  color: #ff6b9d;
+}
+
+#texto {
+  font-size: 20px;
+  line-height: 1.6;
+  min-height: 120px;
+  margin: 25px 0;
+  animation: fade 1s;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+  padding: 13px 26px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff6b9d, #ff3d6a);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.corazon {
+  position: fixed;
+  bottom: -20px;
+  font-size: 22px;
+  animation: subir 6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes subir {
+  to {
+    transform: translateY(-120vh) scale(1.6);
+    opacity: 0;
+  }
+}
+
+#teAmo {
+  position: fixed;
+  font-size: 70px;
+  font-weight: bold;
+  color: #ff2e63;
+  text-shadow: 0 0 25px rgba(255,46,99,0.7);
+  animation: aparecer 2s forwards;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Ashley 💖</h1>
+  <div id="texto">Toca para empezar…</div>
+  <button onclick="avanzar()">Continuar 💞</button>
+</div>
+
+<audio id="musica" src="alma.mp3"></audio>
+
+<script>
+let paso = 0;
+const texto = document.getElementById("texto");
+const musica = document.getElementById("musica");
+
+/*
+👇 AQUÍ PEGAS TU LETRA EN TU COMPU
+Ejemplo:
+const historia = [
+  "línea 1",
+  "línea 2",
+  "línea 3"
+];
+*/
+
+const historia = [
+    " ",
+  "Me gusta todo lo que sos y un poco más ",
+  "El barrio queda sin luz cuando no estás ",
+  "Las caras cambian todas cuando vos llegás ",
+  "La noche te sigue mientras vos girás ",
+  "Acá todos mueren por verte fumar ",
+  "Tu magia está cerca y protege el lugar ",
+  "Ahí voy a querer estar ",
+  "Donde tu risa me saca a bailar ",
+  "Cada vez que yo no me encuentro en mí, eh ",
+  "Voy a vos para revivir, eh ",
+  "Yo voy a estar ahí, yeh ",
+  "Siempre podés venir ",
+
+];
+
+function avanzar() {
+  if (paso === 0) {
+    musica.play();
+    setInterval(crearCorazon, 400);
+  }
+
+  if (paso < historia.length) {
+    texto.style.opacity = 0;
+    setTimeout(() => {
+      texto.textContent = historia[paso];
+      texto.style.opacity = 1;
+    }, 300);
+    paso++;
+  } else {
+    mostrarFinal();
+  }
+}
+
+function crearCorazon() {
+  const c = document.createElement("div");
+  c.className = "corazon";
+  c.textContent = "❤️";
+  c.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 6000);
+}
+
+function mostrarFinal() {
+  const fin = document.createElement("div");
+  fin.id = "teAmo";
+  fin.textContent = "TE AMO ❤️";
+  fin.style.top = "50%";
+  fin.style.left = "50%";
+  fin.style.transform = "translate(-50%, -50%)";
+  document.body.appendChild(fin);
+}
+</script>
+
+</body>
+</html>
